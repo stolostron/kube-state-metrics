@@ -20,6 +20,8 @@ linters:
         - -QF1012
         - -S1009
         - -ST1005
+        - -QF1008
+        - -QF1001
     depguard:
       rules:
         no_exec_policy:
