@@ -1,0 +1,4 @@
+[submodule "openshift-kube-state-metrics"]
+	path = openshift-kube-state-metrics
+	url = https://github.com/openshift/kube-state-metrics.git
+	branch = release-5.1
