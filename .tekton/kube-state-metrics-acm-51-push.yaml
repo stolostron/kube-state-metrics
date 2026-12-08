@@ -36,7 +36,7 @@ spec:
   - name: hermetic
     value: true
   - name: prefetch-input
-    value: '{"type": "gomod", "path": "."}'
+    value: '{"type": "gomod", "path": "openshift-kube-state-metrics/."}'
   - name: build-source-image
     value: "true"
   pipelineRef:

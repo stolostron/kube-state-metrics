@@ -4,18 +4,27 @@
 FROM registry.redhat.io/openshift/golang-builder:golang-builder-v1.26-rhel9 AS builder
 
 WORKDIR /workspace
-COPY . .
-ENV GOFLAGS="-mod=mod"
-# RUN GO_FLAGS="" go build --installsuffix cgo
-RUN make -f Makefile.prow build-local
+
+# Source is imported via the openshift-kube-state-metrics submodule, which tracks
+# https://github.com/openshift/kube-state-metrics. Bump the submodule reference
+# rather than editing the source here.
+COPY openshift-kube-state-metrics/ .
+
+ENV GOFLAGS=""
+
+
+# vendor/ is committed upstream; CGO + strictfipsruntime select the FIPS backend.
+RUN CGO_ENABLED=1 GOEXPERIMENT=strictfipsruntime go build \
+    -mod=vendor \
+    -tags=timetzdata \
+    -ldflags "-s -w \
+      -X github.com/prometheus/common/version.Version=v$(cat VERSION) \
+      -X k8s.io/kube-state-metrics/v2/pkg/app.ClientGoVersion=$(go list -mod=vendor -m -f '{{.Version}}' k8s.io/client-go)" \
+    -o kube-state-metrics .
 
 FROM registry.redhat.io/ubi9/ubi-minimal-pqc:latest
 
-LABEL io.k8s.display-name="kube-state-metrics" \
-      io.k8s.description="This is a component that exposes metrics about Kubernetes objects." \
-      summary="This is a component that exposes metrics about Kubernetes objects."
-
-COPY --from=builder /workspace/kube-state-metrics  /usr/bin/kube-state-metrics
+COPY --from=builder /workspace/kube-state-metrics /usr/bin/kube-state-metrics
 USER 1001
 ENTRYPOINT ["/usr/bin/kube-state-metrics"]
 
