@@ -1,10 +1,10 @@
 module k8s.io/kube-state-metrics/v2
 
-go 1.21
+go 1.23
 
 require (
 	github.com/dgryski/go-jump v0.0.0-20211018200510-ba001c3ffce0
-	github.com/fsnotify/fsnotify v1.7.0
+	github.com/fsnotify/fsnotify v1.10.1
 	github.com/gobuffalo/flect v1.0.2
 	github.com/google/go-cmp v0.6.0
 	github.com/oklog/run v1.1.0
