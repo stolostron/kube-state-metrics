@@ -1,6 +1,6 @@
 module k8s.io/kube-state-metrics/v2
 
-go 1.25
+go 1.26
 
 require (
 	github.com/KimMachineGun/automemlimit v0.7.0
@@ -25,7 +25,7 @@ require (
 	k8s.io/component-base v0.32.1
 	k8s.io/klog/v2 v2.130.1
 	k8s.io/sample-controller v0.32.1
-	k8s.io/utils v0.0.0-20241104163129-6fe5fd82f078
+	k8s.io/utils v0.0.0-20261209134722-0fdc4ec4e9cd
 )
 
 require (
