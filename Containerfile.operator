@@ -1,7 +1,7 @@
 # Copyright Contributors to the Open Cluster Management project
 # Licensed under the Apache License 2.0
 
-FROM registry.redhat.io/openshift/golang-builder:golang-builder-v1.26-rhel9 AS builder
+FROM registry.redhat.io/openshift/golang-builder:golang-builder-v1.27-rhel9 AS builder
 
 WORKDIR /workspace
 
@@ -13,8 +13,8 @@ COPY openshift-kube-state-metrics/ .
 ENV GOFLAGS=""
 
 
-# vendor/ is committed upstream; CGO + strictfipsruntime select the FIPS backend.
-RUN CGO_ENABLED=1 GOEXPERIMENT=strictfipsruntime go build \
+# vendor/ is committed upstream; GOFIPS140 sets the FIPS backend.
+RUN GOFIPS140=v1.26.0 go build \
     -mod=vendor \
     -tags=timetzdata \
     -ldflags "-s -w \
