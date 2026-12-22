@@ -4,7 +4,7 @@ go 1.23.0
 
 require (
 	github.com/brancz/gojsontoyaml v0.1.0
-	github.com/campoy/embedmd v1.0.0
+	github.com/campoy/embedmd/v2 v2.0.0
 	github.com/google/go-jsonnet v0.20.0
 	github.com/hairyhenderson/gomplate/v3 v3.11.8
 	github.com/jsonnet-bundler/jsonnet-bundler v0.6.0
