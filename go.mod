@@ -1,6 +1,6 @@
 module k8s.io/kube-state-metrics/v2
 
-go 1.25.0
+go 1.27.0
 
 require (
 	github.com/KimMachineGun/automemlimit v0.7.5
@@ -163,7 +163,7 @@ require (
 	github.com/josharian/intern v1.0.0 // indirect
 	github.com/jpillora/backoff v1.0.0 // indirect
 	github.com/json-iterator/go v1.1.12 // indirect
-	github.com/jsonnet-bundler/jsonnet-bundler v0.6.0 // indirect
+	github.com/jsonnet-bundler/jsonnet-bundler v0.6.1 // indirect
 	github.com/kevinburke/ssh_config v1.2.0 // indirect
 	github.com/klauspost/cpuid/v2 v2.3.0 // indirect
 	github.com/kylelemons/godebug v1.1.0 // indirect
