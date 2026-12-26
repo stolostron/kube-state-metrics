@@ -22,7 +22,7 @@ import (
 	"testing"
 	"time"
 
-	regexp "github.com/dlclark/regexp2"
+	regexp "github.com/dlclark/regexp2/v2"
 )
 
 func TestNew(t *testing.T) {
